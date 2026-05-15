@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Stackly Hospital Dashboard</title>
+
+<link rel="icon" href="https://via.placeholder.com/32x32/00d9d9/ffffff?text=S" type="image/png">
+
+<!-- GOOGLE FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- FONT AWESOME -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+<style>
+
+:root{
+  --primary:#00d9d9;
+  --primary2:#008cff;
+  --text:#f5f7ff;
+  --muted:#b7c3e0;
+  --border:rgba(255,255,255,.08);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:
+  radial-gradient(circle at top left, rgba(0,217,217,.15), transparent 20%),
+  radial-gradient(circle at bottom right, rgba(0,140,255,.15), transparent 20%),
+  linear-gradient(180deg,#07111d,#09131f),
+  url('https://images.unsplash.com/photo-1551190822-a9333d879b1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat fixed;
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+.hidden{
+  display:none !important;
+}
+
+a{
+  text-decoration:none;
+}
+
+/* LOGIN PAGE */
+
+.page{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  background:
+  url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+}
+
+.auth-card{
+  width:100%;
+  max-width:500px;
+  background:rgba(255,255,255,.06);
+  border:1px solid var(--border);
+  backdrop-filter:blur(18px);
+  border-radius:28px;
+  box-shadow:0 20px 60px rgba(0,0,0,.35);
+}
+
+.auth-content{
+  padding:40px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  margin-bottom:30px;
+}
+
+.brand-logo,
+.sidebar-logo{
+  width:70px;
+  height:70px;
+  border-radius:14px;
+  object-fit:cover;
+  margin:20px 0;
+}
+
+.tabs{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-bottom:25px;
+}
+
+.tabs button{
+  border:none;
+  border-radius:14px;
+  padding:14px;
+  cursor:pointer;
+  background:rgba(255,255,255,.08);
+  color:white;
+  font-weight:600;
+  transition:.3s;
+}
+
+.tabs button.active{
+  background:linear-gradient(135deg,var(--primary),var(--primary2));
+  color:#06111d;
+}
+
+.form{
+  display:grid;
+  gap:18px;
+}
+
+.input-box{
+  position:relative;
+
+}
+
+.input-box i:not(.password-toggle){
+  position:absolute;
+  left:16px;
+  top:50%;
+  transform:translateY(-50%);
+  color:var(--primary);
+}
+
+.password-toggle{
+  position:absolute;
+  right:18px;
+  top:50%;
+  transform:translateY(-50%);
+  color:var(--muted);
+  cursor:pointer;
+  z-index:10;
+  font-size:16px;
+}
+
+.password-toggle:hover{
+  color:var(--primary);
+}
+
+.input-box input,
+.input-box select{
+  width:100%;
+  border:none;
+  outline:none;
+  background:#152338;
+  color:white;
+  padding:16px 55px 16px 50px;
+  border-radius:16px;
+  font-size:15px;
+}
+
+.btn{
+  border:none;
+  cursor:pointer;
+  padding:15px;
+  border-radius:16px;
+  font-weight:700;
+  transition:.3s;
+  font-size:15px;
+}
+
+.btn-primary{
+  background:linear-gradient(135deg,var(--primary),var(--primary2));
+  color:#06111d;
+}
+
+.btn-primary:hover{
+  transform:translateY(-3px);
+}
+
+.forgot{
+  text-align:right;
+}
+
+.forgot a{
+  color:var(--primary);
+  font-size:.9rem;
+}
+
+.social-login{
+  text-align:center;
+}
+
+.social-login p{
+  color:var(--muted);
+  margin-bottom:15px;
+}
+
+.social-icons{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+}
+
+.social-icons a{
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:rgba(255,255,255,.08);
+  color:white;
+  transition:.3s;
+}
+
+.social-icons a:hover{
+  background:linear-gradient(135deg,var(--primary),var(--primary2));
+  color:#06111d;
+  transform:translateY(-4px);
+}
+
+.error{
+  color:#ff8d8d;
+  font-size:.9rem;
+}
+
+/* DASHBOARD */
+
+.dashboard{
+  display:flex;
+  min-height:100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+  width:270px;
+  background:
+  #0d1726,
+  url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80') center/cover no-repeat;
+  border-right:1px solid var(--border);
+  padding:25px;
+  backdrop-filter:blur(5px);
+}
+
+.sidebar-top{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  margin-bottom:30px;
+}
+
+.sidebar-top i{
+  width:50px;
+  height:50px;
+  border-radius:14px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,var(--primary),var(--primary2));
+  color:#06111d;
+}
+
+.profile{
+  background:rgba(255,255,255,.05);
+  border-radius:20px;
+  padding:20px;
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.avatar{
+  width:70px;
+  height:70px;
+  margin:auto;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,var(--primary),var(--primary2));
+  color:#06111d;
+  font-size:1.5rem;
+  font-weight:700;
+  margin-bottom:12px;
+  overflow:hidden;
+}
+
+.avatar img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:50%;
+}
+
+.profile small{
+  color:var(--muted);
+}
+
+.menu{
+  display:grid;
+  gap:12px;
+}
+
+.menu-btn{
+  padding:14px;
+  border-radius:14px;
+  cursor:pointer;
+  transition:.3s;
+  background:rgba(255,255,255,.04);
+}
+
+.menu-btn:hover,
+.menu-btn.active{
+  background:rgba(0,217,217,.15);
+  border:1px solid rgba(0,217,217,.3);
+}
+
+.menu-btn i{
+  margin-right:10px;
+  color:var(--primary);
+}
+
+/* MAIN */
+
+.main{
+  flex:1;
+  padding:30px;
+  width:100%;
+}
+
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  margin-bottom:30px;
+  flex-wrap:wrap;
+}
+
+.logout-btn{
+  background:rgba(255,255,255,.08);
+  color:white;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+  margin-bottom:25px;
+}
+
+.card{
+  background:
+  rgba(255,255,255,.05),
+  url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80') center/cover no-repeat;
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:24px;
+  backdrop-filter:blur(10px);
+}
+
+.stat-card{
+  display:flex;
+  gap:18px;
+  align-items:center;
+}
+
+.stat-icon{
+  width:60px;
+  height:60px;
+  border-radius:16px;
+  display:grid;
+  place-items:center;
+  background:rgba(0,217,217,.12);
+  color:var(--primary);
+  font-size:1.4rem;
+}
+
+.stat-card p{
+  color:var(--muted);
+}
+
+.section-content{
+  display:none;
+}
+
+.section-content.active{
+  display:block;
+}
+
+.info-list{
+  display:grid;
+  gap:15px;
+}
+
+.info-item{
+  background:rgba(255,255,255,.04);
+  padding:18px;
+  border-radius:16px;
+}
+
+.info-item h4{
+  margin-bottom:6px;
+}
+
+.info-item p{
+  color:var(--muted);
+  line-height:1.6;
+}
+
+/* 404 PAGE */
+
+.error-page{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  background:
+  url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+}
+
+.error-box{
+  width:100%;
+  max-width:500px;
+  text-align:center;
+  padding:40px;
+  background:rgba(255,255,255,.06);
+  border:1px solid var(--border);
+  backdrop-filter:blur(18px);
+  border-radius:28px;
+}
+
+.error-box h1{
+  font-size:6rem;
+  color:var(--primary);
+}
+
+.error-box p{
+  margin:20px 0;
+  color:var(--muted);
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width:1000px){
+
+  .stats{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:850px){
+
+  .dashboard{
+    flex-direction:column;
+  }
+
+  .sidebar{
+    width:100%;
+    border-right:none;
+    border-bottom:1px solid var(--border);
+  }
+
+  .menu{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .main{
+    padding:20px;
+  }
+}
+
+@media(max-width:650px){
+
+  .stats{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .topbar{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .auth-content{
+    padding:25px;
+  }
+
+  .quick-actions{
+    grid-template-columns:repeat(2,1fr) !important;
+  }
+
+  .info-item img{
+    width:35px;
+    height:35px;
+    margin-right:8px;
+  }
+}
+
+@media(max-width:500px){
+
+  .menu{
+    grid-template-columns:1fr;
+  }
+
+  .brand{
+    font-size:1.5rem;
+  }
+
+  .social-icons{
+    flex-wrap:wrap;
+  }
+
+  .card{
+    padding:18px;
+  }
+
+  .sidebar{
+    padding:20px;
+  }
+
+  .main{
+    padding:15px;
+  }
+
+  .topbar h1{
+    font-size:1.5rem;
+  }
+
+  .quick-actions{
+    grid-template-columns:1fr !important;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+
+<section class="page" id="authPage">
+
+<div class="auth-card">
+
+<div class="auth-content">
+
+<div class="brand">
+  <img src="image (1) (2).webp" alt="" style="height: 140px; width: 160px;">
+</div>
+
+<div class="tabs">
+<button class="active" id="loginTab">Login</button>
+<button id="signupTab">Sign Up</button>
+</div>
+
+<!-- LOGIN FORM -->
+
+<form class="form" id="loginForm">
+
+<div class="input-box">
+<i class="fa-solid fa-user-shield"></i>
+
+<select id="role" required>
+<option value="">Select Role</option>
+<option>Patient</option>
+<option>Doctor</option>
+<option>Receptionist</option>
+</select>
+</div>
+
+<div class="input-box">
+<i class="fa-solid fa-envelope"></i>
+
+<input type="email"
+id="email"
+placeholder="Email Address"
+required>
+</div>
+
+<div class="input-box">
+<i class="fa-solid fa-lock"></i>
+
+<input type="password"
+ id="loginPassword"
+placeholder="Password"
+required>
+<i class="fa-solid fa-eye password-toggle" onclick="togglePassword('loginPassword', this)"></i>
+</div>
+
+<div class="forgot">
+<a href="#" class="error-link">
+Forgot Password?
+</a>
+</div>
+
+<button class="btn btn-primary">
+Login
+</button>
+
+<div class="social-login">
+
+<p>Or continue with</p>
+
+<div class="social-icons">
+
+<a href="#" class="error-link">
+<i class="fa-brands fa-google"></i>
+</a>
+
+<a href="#" class="error-link">
+<i class="fa-brands fa-facebook-f"></i>
+</a>
+
+<a href="#" class="error-link">
+<i class="fa-brands fa-x-twitter"></i>
+</a>
+
+</div>
+
+</div>
+
+</form>
+
+<!-- SIGNUP -->
+
+<form class="form hidden" id="signupForm">
+
+<div class="input-box">
+<i class="fa-solid fa-user"></i>
+
+<input type="text"
+id="signupName"
+placeholder="Full Name"
+required>
+</div>
+
+<div class="input-box">
+<i class="fa-solid fa-user-tag"></i>
+
+<select id="signupRole" required>
+<option value="">Select Role</option>
+<option>Patient</option>
+<option>Doctor</option>
+<option>Receptionist</option>
+</select>
+</div>
+
+<div class="input-box">
+<i class="fa-solid fa-envelope"></i>
+
+<input type="email"
+id="signupEmail"
+placeholder="Email Address"
+required>
+</div>
+
+<div class="input-box">
+<i class="fa-solid fa-lock"></i>
+
+<input type="password"
+id="pass1"
+placeholder="Password"
+minlength="8"
+required>
+<i class="fa-solid fa-eye password-toggle" onclick="togglePassword('pass1', this)"></i>
+</div>
+
+<div class="input-box">
+<i class="fa-solid fa-lock"></i>
+
+<input type="password"
+id="pass2"
+placeholder="Confirm Password"
+minlength="8"
+required>
+<i class="fa-solid fa-eye password-toggle" onclick="togglePassword('pass2', this)"></i>
+</div>
+
+<p class="error hidden" id="errorText"></p>
+
+<button class="btn btn-primary">
+Create Account
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- DASHBOARD -->
+
+<section class="dashboard hidden" id="dashboard">
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<div class="sidebar-top">
+  <img src="image (1) (2).webp" alt="" style="height: 140px; width: 160px;">
+</div>
+<div class="profile">
+
+<div class="avatar" id="avatar"><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&auto=format&fit=crop&w=70&h=70&q=80" alt="Avatar"></div>
+
+<h3 id="profileName">Patient</h3>
+
+<small id="profileEmail">
+user@gmail.com
+</small>
+
+</div>
+
+<div class="menu">
+
+<div class="menu-btn active" data-target="dashboardContent">
+<i class="fa-solid fa-house"></i>
+Dashboard
+</div>
+
+<div class="menu-btn" data-target="appointmentsContent">
+<i class="fa-solid fa-calendar-check"></i>
+Appointments
+</div>
+
+<div class="menu-btn" data-target="recordsContent">
+<i class="fa-solid fa-file-medical"></i>
+Records
+</div>
+
+<div class="menu-btn" data-target="settingsContent">
+<i class="fa-solid fa-gear"></i>
+Settings
+</div>
+
+</div>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+<div class="topbar">
+
+<div>
+<h1 id="welcomeText">Welcome</h1>
+<p id="sectionTitle">Dashboard Overview</p>
+</div>
+
+<button class="btn logout-btn" id="logoutBtn">
+<i class="fa-solid fa-right-from-bracket"></i>
+Logout
+</button>
+
+</div>
+
+<!-- DASHBOARD -->
+
+<div id="dashboardContent" class="section-content active">
+
+<div class="stats">
+
+<div class="card stat-card">
+<div class="stat-icon">
+<i class="fa-solid fa-user-group"></i>
+</div>
+
+<div>
+<h2 id="stat1">120</h2>
+<p id="label1">Patients</p>
+</div>
+</div>
+
+<div class="card stat-card">
+<div class="stat-icon">
+<i class="fa-solid fa-calendar-days"></i>
+</div>
+
+<div>
+<h2 id="stat2">30</h2>
+<p id="label2">Appointments</p>
+</div>
+</div>
+
+<div class="card stat-card">
+<div class="stat-icon">
+<i class="fa-solid fa-file-waveform"></i>
+</div>
+
+<div>
+<h2 id="stat3">20</h2>
+<p id="label3">Reports</p>
+</div>
+</div>
+
+<div class="card stat-card">
+<div class="stat-icon">
+<i class="fa-solid fa-heart-pulse"></i>
+</div>
+
+<div>
+<h2 id="stat4">98%</h2>
+<p id="label4">Health</p>
+</div>
+</div>
+
+<div class="card stat-card">
+<div class="stat-icon">
+<i class="fa-solid fa-stethoscope"></i>
+</div>
+
+<div>
+<h2>24/7</h2>
+<p>Emergency Care</p>
+</div>
+</div>
+
+<div class="card stat-card">
+<div class="stat-icon">
+<i class="fa-solid fa-user-md"></i>
+</div>
+
+<div>
+<h2>50+</h2>
+<p>Specialists</p>
+</div>
+</div>
+
+</div>
+
+<div class="card">
+
+<h2 style="margin-bottom:20px;">Role Information</h2>
+
+<div class="info-list" id="roleInfo">
+
+<div class="info-item">
+<h4>Welcome to MediCare</h4>
+<p>Select a role and login to see dashboard details.</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2 style="margin-bottom:20px;">Recent Activities</h2>
+
+<div class="info-list">
+
+<div class="info-item">
+<img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-4.0.3&auto=format&fit=crop&w=50&h=50&q=80" alt="Doctor" style="float:left; margin-right:10px; border-radius:50%;">
+<h4><i class="fa-solid fa-user-doctor" style="margin-right:8px; color:var(--primary);"></i>Appointment with Dr. Smith</h4>
+<p>Scheduled for tomorrow at 10 AM</p>
+</div>
+
+<div class="info-item">
+<img src="https://images.unsplash.com/photo-1576086213369-97a306d36557?ixlib=rb-4.0.3&auto=format&fit=crop&w=50&h=50&q=80" alt="Lab" style="float:left; margin-right:10px; border-radius:50%;">
+<h4><i class="fa-solid fa-flask" style="margin-right:8px; color:var(--primary);"></i>Lab Results Updated</h4>
+<p>Blood test results are now available</p>
+</div>
+
+<div class="info-item">
+<img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=50&h=50&q=80" alt="Medicine" style="float:left; margin-right:10px; border-radius:50%;">
+<h4><i class="fa-solid fa-pills" style="margin-right:8px; color:var(--primary);"></i>Prescription Renewed</h4>
+<p>Your medication has been renewed</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2 style="margin-bottom:20px;">Quick Actions</h2>
+
+<div class="quick-actions" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:15px;">
+
+<button class="btn btn-primary" style="display:flex; align-items:center; justify-content:center; gap:10px;">
+<i class="fa-solid fa-calendar-plus"></i> Book Appointment
+</button>
+
+<button class="btn btn-primary" style="display:flex; align-items:center; justify-content:center; gap:10px;">
+<i class="fa-solid fa-file-medical"></i> View Records
+</button>
+
+<button class="btn btn-primary" style="display:flex; align-items:center; justify-content:center; gap:10px;">
+<i class="fa-solid fa-phone"></i> Contact Support
+</button>
+
+<button class="btn btn-primary" style="display:flex; align-items:center; justify-content:center; gap:10px;">
+<i class="fa-solid fa-video"></i> Telehealth
+</button>
+
+<button class="btn btn-primary" style="display:flex; align-items:center; justify-content:center; gap:10px;">
+<i class="fa-solid fa-prescription-bottle-medical"></i> Refill Rx
+</button>
+
+<button class="btn btn-primary" style="display:flex; align-items:center; justify-content:center; gap:10px;">
+<i class="fa-solid fa-bell"></i> Notifications
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- APPOINTMENTS -->
+
+<div id="appointmentsContent" class="section-content">
+
+<div class="card">
+
+<h2 style="margin-bottom:20px;">Appointments</h2>
+
+<div class="info-list">
+
+<div class="info-item">
+<h4>Dr. Anderson</h4>
+<p>Dental Checkup - Monday 10:00 AM</p>
+</div>
+
+<div class="info-item">
+<h4>Dr. James</h4>
+<p>Eye Specialist - Tuesday 2:00 PM</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- RECORDS -->
+
+<div id="recordsContent" class="section-content">
+
+<div class="card">
+
+<h2 style="margin-bottom:20px;">Medical Records</h2>
+
+<div class="info-list">
+
+<div class="info-item">
+<h4>Blood Test Report</h4>
+<p>Updated 2 days ago</p>
+</div>
+
+<div class="info-item">
+<h4>X-Ray Report</h4>
+<p>Updated last week</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- SETTINGS -->
+
+<div id="settingsContent" class="section-content">
+
+<div class="card">
+
+<h2 style="margin-bottom:20px;">Settings</h2>
+
+<div class="info-list">
+
+<div class="info-item">
+<h4>Profile Settings</h4>
+<p>Manage account information and preferences.</p>
+</div>
+
+<div class="info-item">
+<h4>Notification Settings</h4>
+<p>Control notifications and alerts.</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- 404 PAGE -->
+
+<section class="error-page hidden" id="errorPage">
+
+<div class="error-box">
+
+<h1>404</h1>
+
+<h2>Page Not Found</h2>
+
+<p>
+Sorry, this page is currently unavailable.
+</p>
+
+<button class="btn btn-primary" onclick="goBack()">
+Go Back
+</button>
+
+</div>
+
+</section>
+
+<script>
+
+/* ELEMENTS */
+
+const loginTab = document.getElementById("loginTab");
+const signupTab = document.getElementById("signupTab");
+
+const loginForm = document.getElementById("loginForm");
+const signupForm = document.getElementById("signupForm");
+
+const authPage = document.getElementById("authPage");
+const dashboard = document.getElementById("dashboard");
+const errorPage = document.getElementById("errorPage");
+
+const roleInfo = document.getElementById("roleInfo");
+const avatar = document.getElementById("avatar");
+const profileName = document.getElementById("profileName");
+const profileEmail = document.getElementById("profileEmail");
+const welcomeText = document.getElementById("welcomeText");
+const logoutBtn = document.getElementById("logoutBtn");
+
+const stat1 = document.getElementById("stat1");
+const label1 = document.getElementById("label1");
+const stat2 = document.getElementById("stat2");
+const label2 = document.getElementById("label2");
+const stat3 = document.getElementById("stat3");
+const label3 = document.getElementById("label3");
+const stat4 = document.getElementById("stat4");
+const label4 = document.getElementById("label4");
+const sectionTitle = document.getElementById("sectionTitle");
+
+function validateName(name){
+  return /^[A-Za-z ]{3,30}$/.test(name);
+}
+
+function validateEmail(email){
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+}
+
+function validatePassword(password){
+  return /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d@$!%*#?&]{8,}$/.test(password);
+}
+
+function showError(message) {
+  const error = document.getElementById("errorText");
+  error.innerText = message;
+  error.classList.remove("hidden");
+}
+
+function hideError() {
+  const error = document.getElementById("errorText");
+  error.classList.add("hidden");
+}
+
+function togglePassword(id, icon){
+  const input = document.getElementById(id);
+  if(input.type === "password"){
+    input.type = "text";
+    icon.classList.remove("fa-eye");
+    icon.classList.add("fa-eye-slash");
+  } else {
+    input.type = "password";
+    icon.classList.remove("fa-eye-slash");
+    icon.classList.add("fa-eye");
+  }
+}
+
+/* CHECK LOGIN STATUS */
+
+window.addEventListener("load", () => {
+  const loggedIn = localStorage.getItem("loggedIn");
+  if(loggedIn === "true"){
+    const role = localStorage.getItem("role");
+    const email = localStorage.getItem("email");
+    const username = email.split("@")[0];
+    
+    profileName.innerText = role;
+    profileEmail.innerText = email;
+    
+    if(role === "Doctor"){
+      avatar.querySelector('img').src = "https://images.unsplash.com/photo-1551190822-a9333d879b1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=70&h=70&q=80";
+    }
+    else if(role === "Patient"){
+      avatar.querySelector('img').src = "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&auto=format&fit=crop&w=70&h=70&q=80";
+    }
+    else if(role === "Receptionist"){
+      avatar.querySelector('img').src = "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=70&h=70&q=80";
+    }
+    
+    welcomeText.innerText = `Welcome Back, ${role}`;
+    
+    // Load role content
+    loadRoleContent(role);
+    
+    authPage.classList.add("hidden");
+    dashboard.classList.remove("hidden");
+  }
+});
+
+/* LOAD ROLE CONTENT */
+
+function loadRoleContent(role){
+  if(role === "Doctor"){
+    stat1.innerText = "240";
+    label1.innerText = "Patients";
+    stat2.innerText = "18";
+    label2.innerText = "Consultations";
+    stat3.innerText = "87";
+    label3.innerText = "Reports";
+    stat4.innerText = "4.9";
+    label4.innerText = "Rating";
+    
+    roleInfo.innerHTML = `
+    <div class="info-item">
+    <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=50&h=50&q=80" alt="Doctor" style="float:left; margin-right:10px; border-radius:8px;">
+    <h4><i class="fa-solid fa-stethoscope" style="margin-right:8px; color:var(--primary);"></i>Welcome to Stackly</h4>
+    <p>Manage patient appointments and consultations.</p>
+    </div>
+    
+    <div class="info-item">
+    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=50&h=50&q=80" alt="Schedule" style="float:left; margin-right:10px; border-radius:8px;">
+    <h4><i class="fa-solid fa-calendar-days" style="margin-right:8px; color:var(--primary);"></i>Schedule Management</h4>
+    <p>Track appointments and treatments.</p>
+    </div>
+    <div class="info-item">
+    <h4><i class="fa-solid fa-lightbulb" style="margin-right:8px; color:var(--primary);"></i>Patient Care Tips</h4>
+    <p>Latest guidelines for patient care and treatment protocols.</p>
+    </div>
+    <div class="info-item">
+    <h4><i class="fa-solid fa-user-md" style="margin-right:8px; color:var(--primary);"></i>Specialist Consultations</h4>
+    <p>Connect with cardiology, neurology, and other specialists.</p>
+    </div>
+    <div class="info-item">
+    <h4><i class="fa-solid fa-chart-line" style="margin-right:8px; color:var(--primary);"></i>Performance Analytics</h4>
+    <p>Monitor treatment success rates and patient outcomes.</p>
+    </div>
+    `;
+  }
+  else if(role === "Receptionist"){
+    stat1.innerText = "80";
+    label1.innerText = "Check-ins";
+    stat2.innerText = "56";
+    label2.innerText = "Appointments";
+    stat3.innerText = "40";
+    label3.innerText = "Registrations";
+    stat4.innerText = "18";
+    label4.innerText = "Calls";
+    
+    roleInfo.innerHTML = `
+    <div class="info-item">
+    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=50&h=50&q=80" alt="Reception" style="float:left; margin-right:10px; border-radius:8px;">
+    <h4><i class="fa-solid fa-concierge-bell" style="margin-right:8px; color:var(--primary);"></i>Welcome to Stackly</h4>
+    <p>Manage front desk operations.</p>
+    </div>
+    <div class="info-item">
+    <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-4.0.3&auto=format&fit=crop&w=50&h=50&q=80" alt="Appointments" style="float:left; margin-right:10px; border-radius:8px;">
+    <h4><i class="fa-solid fa-calendar-check" style="margin-right:8px; color:var(--primary);"></i>Appointment Scheduling</h4>
+    <p>Book and update appointments.</p>
+    </div>
+    
+    <div class="info-item">
+    <h4><i class="fa-solid fa-exclamation-triangle" style="margin-right:8px; color:var(--primary);"></i>Emergency Protocols</h4>
+    <p>Quick access to emergency response procedures.</p>
+    </div>
+    <div class="info-item">
+    <h4><i class="fa-solid fa-users" style="margin-right:8px; color:var(--primary);"></i>Patient Registration</h4>
+    <p>Manage new patient intake and information updates.</p>
+    </div>
+    <div class="info-item">
+    <h4><i class="fa-solid fa-phone" style="margin-right:8px; color:var(--primary);"></i>Communication Hub</h4>
+    <p>Handle calls, messages, and inter-department coordination.</p>
+    </div>
+    `;
+  }
+  else{
+    stat1.innerText = "12";
+    label1.innerText = "Reports";
+    stat2.innerText = "4";
+    label2.innerText = "Appointments";
+    stat3.innerText = "6";
+    label3.innerText = "Prescriptions";
+    stat4.innerText = "98%";
+    label4.innerText = "Health";
+    
+    roleInfo.innerHTML = `
+    <div class="info-item">
+    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=50&h=50&q=80" alt="Patient" style="float:left; margin-right:10px; border-radius:8px;">
+    <h4><i class="fa-solid fa-user-injured" style="margin-right:8px; color:var(--primary);"></i>Welcome to Stackly</h4>
+    <p>Track appointments and health records.</p>
+    </div>
+    <div class="info-item">
+    <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=50&h=50&q=80" alt="Reports" style="float:left; margin-right:10px; border-radius:8px;">
+    <h4><i class="fa-solid fa-prescription-bottle-medical" style="margin-right:8px; color:var(--primary);"></i>Medical Reports</h4>
+    <p>View prescriptions and reports.</p>
+    </div>
+   
+    <div class="info-item">
+    <h4><i class="fa-solid fa-apple-whole" style="margin-right:8px; color:var(--primary);"></i>Wellness Tips</h4>
+    <p>Daily health tips and wellness advice.</p>
+    </div>
+    <div class="info-item">
+    <h4><i class="fa-solid fa-calendar-plus" style="margin-right:8px; color:var(--primary);"></i>Appointment Booking</h4>
+    <p>Schedule visits with your healthcare providers.</p>
+    </div>
+    <div class="info-item">
+    <h4><i class="fa-solid fa-comments" style="margin-right:8px; color:var(--primary);"></i>Doctor Communication</h4>
+    <p>Message your doctors and access telehealth services.</p>
+    </div>
+    `;
+  }
+}
+
+/* TAB SWITCH */
+
+loginTab.onclick = () => {
+
+loginTab.classList.add("active");
+signupTab.classList.remove("active");
+
+loginForm.classList.remove("hidden");
+signupForm.classList.add("hidden");
+
+};
+
+signupTab.onclick = () => {
+
+signupTab.classList.add("active");
+loginTab.classList.remove("active");
+
+signupForm.classList.remove("hidden");
+loginForm.classList.add("hidden");
+
+};
+
+/* SIGNUP */
+
+signupForm.addEventListener("submit",(e)=>{
+
+e.preventDefault();
+
+const name = document.getElementById("signupName").value.trim();
+const role = document.getElementById("signupRole").value;
+const email = document.getElementById("signupEmail").value.trim();
+const p1 = document.getElementById("pass1").value;
+const p2 = document.getElementById("pass2").value;
+
+const error = document.getElementById("errorText");
+
+if(!validateName(name)){
+  error.innerText = "Please enter a valid name (letters and spaces only, min 3 characters).";
+  error.classList.remove("hidden");
+  return;
+}
+
+if(role === ""){
+  error.innerText = "Please select a role.";
+  error.classList.remove("hidden");
+  return;
+}
+
+if(!validateEmail(email)){
+  error.innerText = "Please enter a valid email address.";
+  error.classList.remove("hidden");
+  return;
+}
+
+if(!validatePassword(p1)){
+  showError("Password must be at least 8 characters and include letters and numbers.");
+  return;
+}
+
+if(!validatePassword(p2)){
+  showError("Confirm password must also be at least 8 characters and include letters and numbers.");
+  return;
+}
+
+if(p1 !== p2){
+  showError("Passwords do not match.");
+  return;
+}
+
+hideError();
+
+error.classList.add("hidden");
+
+alert("Account created successfully");
+
+loginTab.click();
+
+});
+
+/* LOGIN */
+
+loginForm.addEventListener("submit",(e)=>{
+
+e.preventDefault();
+
+const role =
+document.getElementById("role").value;
+
+const email =
+document.getElementById("email").value;
+
+if(!role){
+
+alert("Please select role");
+return;
+
+}
+
+const username = email.split("@")[0];
+
+profileName.innerText = role;
+profileEmail.innerText = email;
+
+if(role === "Doctor"){
+  avatar.querySelector('img').src = "https://images.unsplash.com/photo-1551190822-a9333d879b1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=70&h=70&q=80";
+}
+else if(role === "Patient"){
+  avatar.querySelector('img').src = "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&auto=format&fit=crop&w=70&h=70&q=80";
+}
+else if(role === "Receptionist"){
+  avatar.querySelector('img').src = "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=70&h=70&q=80";
+}
+
+welcomeText.innerText =
+`Welcome Back, ${role}`;
+
+// Load role content
+loadRoleContent(role);
+
+// Store in localStorage
+localStorage.setItem("loggedIn", "true");
+localStorage.setItem("role", role);
+localStorage.setItem("email", email);
+
+authPage.classList.add("hidden");
+dashboard.classList.remove("hidden");
+
+});
+
+/* SIDEBAR BUTTONS */
+
+const menuBtns =
+document.querySelectorAll(".menu-btn");
+
+const sections =
+document.querySelectorAll(".section-content");
+
+menuBtns.forEach(btn => {
+
+btn.addEventListener("click", () => {
+
+menuBtns.forEach(item =>
+item.classList.remove("active"));
+
+btn.classList.add("active");
+
+sections.forEach(section =>
+section.classList.remove("active"));
+
+const target =
+btn.getAttribute("data-target");
+
+document
+.getElementById(target)
+.classList.add("active");
+
+sectionTitle.innerText =
+btn.innerText.trim();
+
+});
+
+});
+
+/* LOGOUT */
+
+logoutBtn.addEventListener("click",()=>{
+
+dashboard.classList.add("hidden");
+authPage.classList.remove("hidden");
+
+loginForm.reset();
+
+// Clear localStorage
+localStorage.removeItem("loggedIn");
+localStorage.removeItem("role");
+localStorage.removeItem("email");
+
+});
+
+/* 404 PAGE */
+
+const errorLinks =
+document.querySelectorAll(".error-link");
+
+errorLinks.forEach(link => {
+
+link.addEventListener("click",(e)=>{
+
+e.preventDefault();
+
+authPage.classList.add("hidden");
+dashboard.classList.add("hidden");
+
+errorPage.classList.remove("hidden");
+
+});
+
+});
+
+/* GO BACK */
+
+function goBack(){
+
+errorPage.classList.add("hidden");
+authPage.classList.remove("hidden");
+
+}
+
+</script>
+
+</body>
+</html>
